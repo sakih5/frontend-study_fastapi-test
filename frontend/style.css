@@ -1,0 +1,36 @@
+body {
+  font-family: system-ui, sans-serif; /* フォント指定（OS標準フォント） */
+  margin: 24px;                       /* ページの余白 */
+  line-height: 1.6;                   /* 行間 */
+}
+
+.card {
+  border: 1px solid #ddd;             /* 薄い枠線 */
+  border-radius: 12px;                /* 角丸 */
+  padding: 16px;                      /* 内側の余白 */
+  margin: 12px 0;                     /* 上下の余白 */
+}
+
+.row {
+  display: flex;                      /* 横並びレイアウト */
+  gap: 8px;                           /* 要素間の間隔 */
+  flex-wrap: wrap;                    /* はみ出したら折り返す */
+  align-items: center;                /* 縦方向を中央に揃える */
+}
+
+input, button {
+  padding: 8px 12px;                  /* 内側の余白（クリックしやすく） */
+}
+
+ul {
+  padding-left: 20px;                 /* 箇条書きのインデント */
+}
+
+.muted {
+  color: #666;                        /* 灰色っぽい文字 */
+  font-size: 0.9em;                   /* 少し小さい文字 */
+}
+
+.error {
+  color: #b00020;                     /* エラー用の赤色 */
+}

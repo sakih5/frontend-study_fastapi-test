@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head> <!-- ページのメタ情報はここに書く -->
+  <meta charset="utf-8" /> <!-- ページの文字コードを指定することで、日本語含め文字化けせずに表示できる -->
+  <title>FastAPI → HTML 表示デモ</title> <!-- ブラウザのタブに表示させるタイトルを決める -->
+  <!-- スマホやタブレットで表示したときの拡大縮小を制御するタグ
+   - width=device-width → 画面幅に合わせてレイアウトする
+   - initial-scale=1 → 初期倍率は 100%
+   これがないとスマホで表示したときに縮小されて読みにくくなる -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>FastAPI のデータを表示</h1>
+  <p class="muted">バックエンドは <code>/v1/users</code>, <code>/v1/items</code> を想定。CORSが許可されている必要があります。</p>
+
+  <div class="card">
+    <h2>Users 一覧</h2>
+    <div class="row">
+      <input id="q" placeholder="キーワード検索 (q)" />
+      <button id="btnLoadUsers">読み込み</button> <!--ボタンの id="btnLoadUsers" をJSが拾ってクリック時にAPIを叩く-->
+    </div>
+    <ul id="users"></ul> <!-- ← ここにJSが<li>を突っ込む -->
+
+    <h3>ユーザー追加 (POST /v1/users)</h3>
+    <div class="row">
+      <input id="newName" placeholder="name" />
+      <button id="btnCreateUser">追加</button>
+    </div>
+    <p id="usersMsg" class="muted"></p>
+  </div>
+
+  <div class="card">
+    <h2>Items 一覧</h2>
+    <div class="row">
+      <input id="minPrice" type="number" step="0.01" placeholder="min_price" />
+      <input id="maxPrice" type="number" step="0.01" placeholder="max_price" />
+      <button id="btnLoadItems">読み込み</button> <!--ボタンのid="btnLoadItems" をJSが拾ってクリック時にAPIを叩く-->
+    </div>
+    <ul id="items"></ul> <!--id="users"の空の<ul>が「描画先（マウントポイント）」-->
+    <p id="itemsMsg" class="muted"></p>
+  </div>
+
+  <script src="./main.js"></script> <!--HTMLの一番下で読み込むことで、DOM構築完了後にJSが走る（DOMContentLoaded待ち不要）-->
+</body>
+</html>
